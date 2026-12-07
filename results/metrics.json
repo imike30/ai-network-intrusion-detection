@@ -1,0 +1,152 @@
+{
+  "rows": {
+    "training": 175341,
+    "validation": 35069,
+    "test": 82332
+  },
+  "forest_parameters": {
+    "n_estimators": 60,
+    "max_depth": 22,
+    "min_samples_leaf": 2,
+    "class_weight": null
+  },
+  "forest_trials": [
+    {
+      "parameters": {
+        "max_depth": 14,
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "metrics": {
+        "accuracy": 0.9461058634824452,
+        "precision": 0.9354167698479521,
+        "recall": 0.989107096098455,
+        "f1": 0.9615130071781296,
+        "confusion_matrix": [
+          [
+            7656,
+            1304
+          ],
+          [
+            208,
+            18887
+          ]
+        ]
+      }
+    },
+    {
+      "parameters": {
+        "max_depth": 22,
+        "min_samples_leaf": 2,
+        "class_weight": null
+      },
+      "metrics": {
+        "accuracy": 0.9562644804847621,
+        "precision": 0.9547953573610263,
+        "recall": 0.9822466614296936,
+        "f1": 0.9683264926817935,
+        "confusion_matrix": [
+          [
+            8072,
+            888
+          ],
+          [
+            339,
+            18756
+          ]
+        ]
+      }
+    },
+    {
+      "parameters": {
+        "max_depth": 22,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced"
+      },
+      "metrics": {
+        "accuracy": 0.9528782748173231,
+        "precision": 0.972058432934927,
+        "recall": 0.9583136946844724,
+        "f1": 0.9651371308016877,
+        "confusion_matrix": [
+          [
+            8434,
+            526
+          ],
+          [
+            796,
+            18299
+          ]
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "logistic_regression": {
+      "accuracy": 0.9364110753086772,
+      "precision": 0.9236461881827793,
+      "recall": 0.9882693032804055,
+      "f1": 0.9548656088082902,
+      "confusion_matrix": [
+        [
+          9250,
+          1950
+        ],
+        [
+          280,
+          23589
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 0.9577689697453592,
+      "precision": 0.9575703073904512,
+      "recall": 0.9814403619757844,
+      "f1": 0.9693584093683405,
+      "confusion_matrix": [
+        [
+          10162,
+          1038
+        ],
+        [
+          443,
+          23426
+        ]
+      ]
+    }
+  },
+  "test": {
+    "logistic_regression": {
+      "accuracy": 0.8097094689792548,
+      "precision": 0.7535686810838533,
+      "recall": 0.9723815406335481,
+      "f1": 0.8491047608040297,
+      "confusion_matrix": [
+        [
+          22585,
+          14415
+        ],
+        [
+          1252,
+          44080
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 0.8683622406840596,
+      "precision": 0.8124456521739131,
+      "recall": 0.9893011559163505,
+      "f1": 0.8921935304181753,
+      "confusion_matrix": [
+        [
+          26647,
+          10353
+        ],
+        [
+          485,
+          44847
+        ]
+      ]
+    }
+  }
+}

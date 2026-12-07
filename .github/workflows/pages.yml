@@ -1,0 +1,46 @@
+name: Deploy project website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/configure-pages@v5
+      - name: Build static site
+        env:
+          PROJECT_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          PROJECT_REPO_REF: ${{ github.sha }}
+        run: python website/build.py --pages-dir .build/pages --repo-url "$PROJECT_REPO_URL" --repo-ref "$PROJECT_REPO_REF"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .build/pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

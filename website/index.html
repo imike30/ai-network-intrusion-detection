@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible comparison of two flow-based network intrusion classifiers on UNSW-NB15.">
+  <title>AI for Networking | Intrusion Detection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="#overview">AI for Networking</a>
+      <nav aria-label="Main navigation">
+        <a href="#results">Results</a>
+        <a href="#competition">Competition</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+    <div class="wrap hero" id="overview">
+      <div>
+        <p class="eyebrow">BME MSc · AI in Practice · Homework 35</p>
+        <h1>Network Intrusion Detection</h1>
+        <p class="intro">Can a model distinguish normal traffic from attack traffic using flow statistics? Compare Logistic Regression and Random Forest on the official UNSW-NB15 partitions.</p>
+        <a class="button" href="#results">View benchmark results</a>
+      </div>
+      <div class="summary">
+        <h2>Official test F1</h2>
+        <dl><div><dt>Random Forest</dt><dd>0.8922</dd></div><div><dt>Logistic Regression</dt><dd>0.8491</dd></div></dl>
+        <p>82,332 held-out flows</p>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="data-title">
+      <p class="eyebrow">Dataset and methods</p>
+      <h2 id="data-title">One dataset, two classifiers</h2>
+      <p>UNSW-NB15 combines normal and synthetic attack traffic collected in a cyber range. The project uses 175,341 official training flows and compares both models on 35,069 shared validation flows drawn from that partition. Attack is the positive class.</p>
+      <div class="methods">
+        <article>
+          <h3>Logistic Regression</h3>
+          <p>A linear baseline using median imputation, standardized numeric features, and one-hot encoding for protocol, service, and connection state.</p>
+          <a href="../notebooks/01_baseline.ipynb">Baseline notebook</a>
+        </article>
+        <article>
+          <h3>Random Forest</h3>
+          <p>A 60-tree ensemble using the same features without numeric scaling. An inner tuning split selects among three configurations.</p>
+          <a href="../notebooks/02_improved.ipynb">Random Forest notebook</a>
+        </article>
+      </div>
+      <p>Both models exclude the flow ID, binary label, and ground-truth attack category from their inputs. <a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset">UNSW dataset and paper references</a></p>
+    </section>
+    <section id="results" aria-labelledby="results-title">
+      <p class="eyebrow">Evaluation</p>
+      <h2 id="results-title">Validation and held-out performance</h2>
+      <p>Random Forest led validation F1 by 1.45 percentage points. Random Forest led official test F1 by 4.31 percentage points.</p>
+      <div class="table-wrap" role="region" aria-label="Development validation scores" tabindex="0">
+        <table>
+          <caption>Shared development validation</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+<tbody><tr><th scope="row">Logistic Regression</th><td>0.9364</td><td>0.9236</td><td>0.9883</td><td>0.9549</td></tr><tr><th scope="row">Random Forest</th><td>0.9578</td><td>0.9576</td><td>0.9814</td><td>0.9694</td></tr></tbody>
+        </table>
+      </div>
+      <figure>
+        <a href="../results/figures/test_confusion.png">
+          <img src="../results/figures/test_confusion.png" width="1350" height="600" alt="Two confusion matrices, one per classifier. Logistic Regression produced 14,415 false positives and 1,252 false negatives. Random Forest produced 10,353 false positives and 485 false negatives.">
+        </a>
+        <figcaption>Official test confusion matrices. Rows are true classes and columns are predicted classes.</figcaption>
+      </figure>
+      <p>Logistic Regression produced 14,415 false positives and 1,252 false negatives. Random Forest produced 10,353 false positives and 485 false negatives.</p>
+      <h3>False positive and false negative rates</h3>
+      <p>False positive rate is the share of normal flows flagged as attacks. False negative rate is the share of attack flows missed.</p>
+      <div class="table-wrap" role="region" aria-label="Test error rates" tabindex="0">
+        <table>
+          <caption>Error rates on the official test set</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">False positive rate</th><th scope="col">False negative rate</th></tr></thead>
+<tbody><tr><th scope="row">Logistic Regression</th><td>38.96%</td><td>2.76%</td></tr><tr><th scope="row">Random Forest</th><td>27.98%</td><td>1.07%</td></tr></tbody>
+        </table>
+      </div>
+      <p>Random Forest detected about 99% of attacks and flagged about 28% of normal flows as attacks. That false positive rate could overload analysts in a real network. Precision depends partly on attack prevalence. Operational networks may have far fewer attacks proportionally than UNSW-NB15, so even the same error rates can yield many more false alerts per true alert. These benchmark results support model comparison. Production readiness requires evidence from operational traffic and an assessment of alert workload.</p>
+      <h3>Recall by attack category</h3>
+      <p>We matched saved predictions to the official test records by ID and divided detected attacks by total attacks in each category.</p>
+      <div class="table-wrap" role="region" aria-label="Recall by attack category" tabindex="0">
+        <table>
+          <caption>Attack-category recall on the official test set</caption>
+          <thead><tr><th scope="col">Attack category</th><th scope="col">Test samples</th><th scope="col">Logistic Regression</th><th scope="col">Random Forest</th></tr></thead>
+<tbody><tr><th scope="row">Generic</th><td>18,871</td><td>99.91%</td><td>100.00%</td></tr><tr><th scope="row">Exploits</th><td>11,132</td><td>94.11%</td><td>99.76%</td></tr><tr><th scope="row">Fuzzers</th><td>6,062</td><td>93.39%</td><td>92.51%</td></tr><tr><th scope="row">DoS</th><td>4,089</td><td>97.70%</td><td>99.98%</td></tr><tr><th scope="row">Reconnaissance</th><td>3,496</td><td>99.63%</td><td>100.00%</td></tr><tr><th scope="row">Analysis</th><td>677</td><td>91.43%</td><td>100.00%</td></tr><tr><th scope="row">Backdoor</th><td>583</td><td>98.80%</td><td>100.00%</td></tr><tr><th scope="row">Shellcode</th><td>378</td><td>98.68%</td><td>99.21%</td></tr><tr><th scope="row">Worms</th><td>44</td><td>97.73%</td><td>100.00%</td></tr></tbody>
+        </table>
+      </div>
+      <figure>
+        <a href="../results/figures/attack_category_recall.png">
+          <img src="../results/figures/attack_category_recall.png" width="1280" height="800" loading="lazy"
+               alt="Horizontal bars comparing both classifiers across the nine attack categories shown in the table.">
+        </a>
+        <figcaption>Recall and test sample counts by attack category. Open the chart for a larger view.</figcaption>
+      </figure>
+      <p>Highest recall was recorded on Generic for Logistic Regression (99.91%) and Generic, Reconnaissance, Analysis, Backdoor, Worms for Random Forest (100.00%). The lowest recall was on Analysis for Logistic Regression (91.43%) and Fuzzers for Random Forest (92.51%). Random Forest improved recall in 8 of 9 categories. Its recall fell for Fuzzers (0.87 percentage points lower). Aggregate F1 can hide weaker detection on individual categories. For Worms, one prediction changes recall by 2.27 percentage points because the test set has only 44 examples.</p>
+      <p><a href="../results/attack_category_recall.json" download>Download aggregate category counts and recall</a></p>
+      <p>The dataset dates to 2015. Differences in capture conditions and class balance limit how far these results generalize. <a href="../docs/dataset_pitfalls.md">Read dataset pitfalls</a></p>
+    </section>
+    <section id="competition" aria-labelledby="competition-title">
+      <p class="eyebrow">Mini-competition</p>
+      <h2 id="competition-title">Leaderboard</h2>
+      <p>Submit one binary prediction per test ID in an <code>id,prediction</code> CSV. Entries rank by attack-class F1. The source labels are public, so the competition relies on participants respecting the training boundary.</p>
+      <div class="table-wrap" role="region" aria-label="Competition rankings" tabindex="0">
+        <table>
+          <caption>Official held-out test results</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+<tbody><tr><td>1</td><th scope="row">Random Forest</th><td>0.8684</td><td>0.8124</td><td>0.9893</td><td>0.8922</td></tr><tr><td>2</td><th scope="row">Logistic Regression</th><td>0.8097</td><td>0.7536</td><td>0.9724</td><td>0.8491</td></tr></tbody>
+        </table>
+      </div>
+      <p class="links"><a href="../competition/README.md">Competition instructions</a><a href="../competition/leaderboard.csv" download>Download leaderboard CSV</a></p>
+    </section>
+    <section id="resources" aria-labelledby="resources-title">
+      <p class="eyebrow">Project files</p>
+      <h2 id="resources-title">Reproduce the experiment</h2>
+      <ul class="resource-list">
+        <li><a href="../README.md">Project README and setup</a></li>
+        <li><a href="../docs/theory.md">Theory notes</a></li>
+        <li><a href="../docs/results.md">Results and interpretation</a></li>
+        <li><a href="../docs/development_log.md">AI-assisted development log</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="wrap">BME MSc · AI in Practice · 2026</div></footer>
+</body>
+</html>

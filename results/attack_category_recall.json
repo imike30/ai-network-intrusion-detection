@@ -1,0 +1,146 @@
+[
+  {
+    "category": "Generic",
+    "samples": 18871,
+    "models": {
+      "logistic_regression": {
+        "detected": 18854,
+        "missed": 17,
+        "recall": 0.9990991468390652
+      },
+      "random_forest": {
+        "detected": 18871,
+        "missed": 0,
+        "recall": 1.0
+      }
+    }
+  },
+  {
+    "category": "Exploits",
+    "samples": 11132,
+    "models": {
+      "logistic_regression": {
+        "detected": 10476,
+        "missed": 656,
+        "recall": 0.9410707869205893
+      },
+      "random_forest": {
+        "detected": 11105,
+        "missed": 27,
+        "recall": 0.9975745598275243
+      }
+    }
+  },
+  {
+    "category": "Fuzzers",
+    "samples": 6062,
+    "models": {
+      "logistic_regression": {
+        "detected": 5661,
+        "missed": 401,
+        "recall": 0.9338502144506764
+      },
+      "random_forest": {
+        "detected": 5608,
+        "missed": 454,
+        "recall": 0.9251072253381722
+      }
+    }
+  },
+  {
+    "category": "DoS",
+    "samples": 4089,
+    "models": {
+      "logistic_regression": {
+        "detected": 3995,
+        "missed": 94,
+        "recall": 0.9770114942528736
+      },
+      "random_forest": {
+        "detected": 4088,
+        "missed": 1,
+        "recall": 0.999755441428222
+      }
+    }
+  },
+  {
+    "category": "Reconnaissance",
+    "samples": 3496,
+    "models": {
+      "logistic_regression": {
+        "detected": 3483,
+        "missed": 13,
+        "recall": 0.9962814645308925
+      },
+      "random_forest": {
+        "detected": 3496,
+        "missed": 0,
+        "recall": 1.0
+      }
+    }
+  },
+  {
+    "category": "Analysis",
+    "samples": 677,
+    "models": {
+      "logistic_regression": {
+        "detected": 619,
+        "missed": 58,
+        "recall": 0.914327917282127
+      },
+      "random_forest": {
+        "detected": 677,
+        "missed": 0,
+        "recall": 1.0
+      }
+    }
+  },
+  {
+    "category": "Backdoor",
+    "samples": 583,
+    "models": {
+      "logistic_regression": {
+        "detected": 576,
+        "missed": 7,
+        "recall": 0.9879931389365352
+      },
+      "random_forest": {
+        "detected": 583,
+        "missed": 0,
+        "recall": 1.0
+      }
+    }
+  },
+  {
+    "category": "Shellcode",
+    "samples": 378,
+    "models": {
+      "logistic_regression": {
+        "detected": 373,
+        "missed": 5,
+        "recall": 0.9867724867724867
+      },
+      "random_forest": {
+        "detected": 375,
+        "missed": 3,
+        "recall": 0.9920634920634921
+      }
+    }
+  },
+  {
+    "category": "Worms",
+    "samples": 44,
+    "models": {
+      "logistic_regression": {
+        "detected": 43,
+        "missed": 1,
+        "recall": 0.9772727272727273
+      },
+      "random_forest": {
+        "detected": 44,
+        "missed": 0,
+        "recall": 1.0
+      }
+    }
+  }
+]

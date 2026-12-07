@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible comparison of two flow-based network intrusion classifiers on UNSW-NB15.">
+  <title>AI for Networking | Intrusion Detection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="#overview">AI for Networking</a>
+      <nav aria-label="Main navigation">
+        <a href="#results">Results</a>
+        <a href="#competition">Competition</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+    <div class="wrap hero" id="overview">
+      <div>
+        <p class="eyebrow">BME MSc · AI in Practice · Homework 35</p>
+        <h1>Network Intrusion Detection</h1>
+        <p class="intro">Can a model distinguish normal traffic from attack traffic using flow statistics? Compare Logistic Regression and Random Forest on the official UNSW-NB15 partitions.</p>
+        <a class="button" href="#results">View benchmark results</a>
+      </div>
+      <div class="summary">
+        <h2>Official test F1</h2>
+        $hero_scores
+        <p>$test_rows held-out flows</p>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="data-title">
+      <p class="eyebrow">Dataset and methods</p>
+      <h2 id="data-title">One dataset, two classifiers</h2>
+      <p>UNSW-NB15 combines normal and synthetic attack traffic collected in a cyber range. The project uses $training_rows official training flows and compares both models on $validation_rows shared validation flows drawn from that partition. Attack is the positive class.</p>
+      <div class="methods">
+        <article>
+          <h3>Logistic Regression</h3>
+          <p>A linear baseline using median imputation, standardized numeric features, and one-hot encoding for protocol, service, and connection state.</p>
+          <a href="${resources}notebooks/01_baseline.ipynb">Baseline notebook</a>
+        </article>
+        <article>
+          <h3>Random Forest</h3>
+          <p>A 60-tree ensemble using the same features without numeric scaling. An inner tuning split selects among three configurations.</p>
+          <a href="${resources}notebooks/02_improved.ipynb">Random Forest notebook</a>
+        </article>
+      </div>
+      <p>Both models exclude the flow ID, binary label, and ground-truth attack category from their inputs. <a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset">UNSW dataset and paper references</a></p>
+    </section>
+    <section id="results" aria-labelledby="results-title">
+      <p class="eyebrow">Evaluation</p>
+      <h2 id="results-title">Validation and held-out performance</h2>
+      <p>$comparison</p>
+      <div class="table-wrap" role="region" aria-label="Development validation scores" tabindex="0">
+        <table>
+          <caption>Shared development validation</caption>
+          $validation_table
+        </table>
+      </div>
+      <figure>
+        <a href="${prefix}results/figures/test_confusion.png">
+          <img src="${prefix}results/figures/test_confusion.png" width="1350" height="600" alt="$matrix_alt">
+        </a>
+        <figcaption>Official test confusion matrices. Rows are true classes and columns are predicted classes.</figcaption>
+      </figure>
+      <p>$test_errors</p>
+      <h3>False positive and false negative rates</h3>
+      <p>False positive rate is the share of normal flows flagged as attacks. False negative rate is the share of attack flows missed.</p>
+      <div class="table-wrap" role="region" aria-label="Test error rates" tabindex="0">
+        <table>
+          <caption>Error rates on the official test set</caption>
+          $error_rate_table
+        </table>
+      </div>
+      <p>$error_rate_summary</p>
+      <h3>Recall by attack category</h3>
+      <p>We matched saved predictions to the official test records by ID and divided detected attacks by total attacks in each category.</p>
+      <div class="table-wrap" role="region" aria-label="Recall by attack category" tabindex="0">
+        <table>
+          <caption>Attack-category recall on the official test set</caption>
+          $category_table
+        </table>
+      </div>
+      <figure>
+        <a href="$category_figure">
+          <img src="$category_figure" width="1280" height="800" loading="lazy"
+               alt="Horizontal bars comparing both classifiers across the nine attack categories shown in the table.">
+        </a>
+        <figcaption>Recall and test sample counts by attack category. Open the chart for a larger view.</figcaption>
+      </figure>
+      <p>$category_summary</p>
+      <p><a href="$category_results" download>Download aggregate category counts and recall</a></p>
+      <p>The dataset dates to 2015. Differences in capture conditions and class balance limit how far these results generalize. <a href="${resources}docs/dataset_pitfalls.md">Read dataset pitfalls</a></p>
+    </section>
+    <section id="competition" aria-labelledby="competition-title">
+      <p class="eyebrow">Mini-competition</p>
+      <h2 id="competition-title">Leaderboard</h2>
+      <p>Submit one binary prediction per test ID in an <code>id,prediction</code> CSV. Entries rank by attack-class F1. The source labels are public, so the competition relies on participants respecting the training boundary.</p>
+      <div class="table-wrap" role="region" aria-label="Competition rankings" tabindex="0">
+        <table>
+          <caption>Official held-out test results</caption>
+          $leaderboard_table
+        </table>
+      </div>
+      <p class="links"><a href="${resources}competition/README.md">Competition instructions</a><a href="${prefix}competition/leaderboard.csv" download>Download leaderboard CSV</a></p>
+    </section>
+    <section id="resources" aria-labelledby="resources-title">
+      <p class="eyebrow">Project files</p>
+      <h2 id="resources-title">Reproduce the experiment</h2>
+      <ul class="resource-list">
+        <li><a href="$repository_url">$repository_label</a></li>
+        <li><a href="${resources}docs/theory.md">Theory notes</a></li>
+        <li><a href="${resources}docs/results.md">Results and interpretation</a></li>
+        <li><a href="${resources}docs/development_log.md">AI-assisted development log</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="wrap">BME MSc · AI in Practice · 2026</div></footer>
+</body>
+</html>
